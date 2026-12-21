@@ -1,37 +1,26 @@
-# <img src="./favicon.svg" alt="" width="32" height="32"> Love Letter
+# Love Letter
 
-## What it does
+A dreamy, interactive love letter: a 3D envelope, a stationery reading page, a photo gallery, a hidden message, optional music and a closing surprise.
 
-The page starts with a closed envelope. Click the envelope, it opens, moves closer to the bottom of the screen, and a large letter appears with a typewriter text effect. The letter can be closed with the round `×` button or with `Esc`.
+Plain HTML, CSS and JavaScript. No dependencies and no build step.
 
-## Files
+## Make it yours
 
-```text
-index.html
-style.css
-script.js
-favicon.svg
-README.md
-```
+All the words are in `js/content.js`.
+
+- **Photos:** add pictures to `photos/`, then set each `src`, for example `"photos/one.jpg"`. Aim for square images under 300 KB.
+- **Music:** add a song to `audio/`, then set `music.src`, for example `"audio/our-song.mp3"`. The button appears only when this is set.
+
+Anything committed to a public repository, including photos, can be seen by anyone.
 
 ## Run locally
 
-```powershell
-uv run python -m http.server 8000
+```
+python -m http.server 8000
 ```
 
-Open:
+Then open http://localhost:8000.
 
-```text
-http://localhost:8000
-```
+## Deploy on Vercel
 
-You can also open `index.html` directly in the browser, but the local server is better for testing before GitHub Pages.
-
-## Change the phrase
-
-Open `script.js` and edit this line:
-
-```js
-message: "You are my favorite place to come back to",
-```
+Framework preset: Other. No build command.
