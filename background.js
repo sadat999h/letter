@@ -1,6 +1,6 @@
 
 /* =========================================
-   DREAMY BACKGROUND + FLOATING SPARKLES
+   DREAMY BACKGROUND + FLOATING STARS
 ========================================= */
 
 window.App = {
@@ -11,7 +11,10 @@ window.App = {
 
   wait: (ms) =>
     new Promise((done) =>
-      setTimeout(done, window.App.reduced() ? 0 : ms)
+      setTimeout(
+        done,
+        window.App.reduced() ? 0 : ms
+      )
     ),
 
   random: (min, max) =>
@@ -19,39 +22,63 @@ window.App = {
 };
 
 /* =========================================
-   GENERATE BACKGROUND SPARKLES
+   GENERATE MAGICAL BACKGROUND STARS
 ========================================= */
 
 (() => {
   const layer = document.querySelector("#sparkles");
 
-  if (!layer) return;
+  if (!layer) {
+    console.warn("Sparkle container #sparkles not found.");
+    return;
+  }
 
-  // Clear previously generated sparkles
+  // Remove previously generated stars
   layer.replaceChildren();
 
-  // Number of background sparkles
-  const sparkleCount = 30;
+  const totalStars = 30;
+  const largeStars = 8;
+  const mediumStars = 10;
 
-  for (let i = 0; i < sparkleCount; i++) {
-    const sparkle = document.createElement("span");
+  for (let i = 0; i < totalStars; i++) {
+    const star = document.createElement("span");
 
-    sparkle.className = "sparkle";
+    star.classList.add("sparkle");
 
-    const size = App.random(7, 16);
-    const duration = App.random(3.5, 7);
-    const delay = App.random(0, 6);
+    let size;
 
-    sparkle.style.left = `${App.random(2, 96)}%`;
-    sparkle.style.top = `${App.random(2, 96)}%`;
+    // 8 large prominent stars
+    if (i < largeStars) {
+      star.classList.add("sparkle--large");
+      size = App.random(23, 32);
+    }
 
-    sparkle.style.setProperty("--s", `${size}px`);
-    sparkle.style.setProperty("--d", `${duration}s`);
-    sparkle.style.setProperty("--w", `-${delay}s`);
+    // 10 medium stars
+    else if (i < largeStars + mediumStars) {
+      star.classList.add("sparkle--medium");
+      size = App.random(15, 21);
+    }
 
-    // Decorative elements should not interrupt navigation
-    sparkle.setAttribute("aria-hidden", "true");
+    // 12 small decorative stars
+    else {
+      size = App.random(10, 15);
+    }
 
-    layer.appendChild(sparkle);
+    const duration = App.random(3, 6);
+    const delay = App.random(0, 5);
+
+    // Random screen positioning
+    star.style.left = `${App.random(4, 96)}%`;
+    star.style.top = `${App.random(5, 95)}%`;
+
+    // Individual animation settings
+    star.style.setProperty("--s", `${size}px`);
+    star.style.setProperty("--d", `${duration}s`);
+    star.style.setProperty("--w", `-${delay}s`);
+
+    // Accessibility
+    star.setAttribute("aria-hidden", "true");
+
+    layer.appendChild(star);
   }
 })();
