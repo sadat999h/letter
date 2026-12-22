@@ -1,51 +1,40 @@
-/* IntroVideo: plays after the envelope opens, before the letter. */
+/* IntroVideo: tap to begin, watch the video, then the envelope appears. */
 (() => {
   const box = document.querySelector("#introVideo");
   const video = box.querySelector("video");
-  const skip = box.querySelector("button");
-  let done, watchdog, resumeMusic = false;
+  const start = box.querySelector("button");
+  const main = document.querySelector("main");
+  let watchdog, finished = false;
 
-  const finish = () => { done?.(); done = null; };
-  // If nothing has played for 6 seconds, carry on to the letter.
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    clearTimeout(watchdog);
+    video.pause();
+    main.inert = false;
+    box.classList.add("done");
+    document.querySelector("#seal").focus({ preventScroll: true });
+  };
+  // If nothing has played for 6 seconds, carry on to the envelope.
   const guard = () => {
     clearTimeout(watchdog);
     watchdog = setTimeout(() => (document.hidden ? guard() : finish()), 6000);
   };
 
+  main.inert = true;
   video.addEventListener("ended", () => setTimeout(finish, 600));
   video.addEventListener("error", finish);
-  video.addEventListener("timeupdate", () => done && guard());
-  skip.addEventListener("click", finish);
+  video.addEventListener("timeupdate", () => finished || guard());
 
-  App.intro = {
-    // Must run directly inside the tap, so phones allow sound later.
-    unlock() {
-      video.play()?.catch(() => {});
-      video.pause();
-    },
-    play() {
-      const music = document.querySelector("#musicButton");
-      resumeMusic = music.getAttribute("aria-pressed") === "true";
-      if (resumeMusic) music.click();
-      return new Promise((resolve) => {
-        done = resolve;
-        if (video.error) return finish();
-        video.currentTime = 0;
-        video.muted = false;
-        box.classList.add("show");
-        guard();
-        setTimeout(() => skip.focus({ preventScroll: true }), 50);
-        video.play().catch(() => {
-          video.muted = true;
-          video.play().catch(finish);
-        });
-      });
-    },
-    hide() {
-      clearTimeout(watchdog);
-      video.pause();
-      box.classList.remove("show");
-      if (resumeMusic) document.querySelector("#musicButton").click();
-    },
-  };
+  // The tap is what lets the video play with sound.
+  start.addEventListener("click", () => {
+    if (video.error) return finish();
+    start.hidden = true;
+    box.classList.add("playing");
+    guard();
+    video.play().catch(() => {
+      video.muted = true;
+      video.play().catch(finish);
+    });
+  });
 })();
