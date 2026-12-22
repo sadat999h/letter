@@ -1,0 +1,43 @@
+/* Video shown between opening the envelope and reading the letter */
+.intro-video {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center;
+  background: #0b1638;
+  opacity: 0; visibility: hidden;
+  transition: opacity .9s ease, visibility 0s .9s;
+}
+.intro-video.show { opacity: 1; visibility: visible; transition: opacity .9s ease; }
+.intro-video video {
+  width: min(100%, 960px, 174vh); aspect-ratio: 510 / 292;
+  transform: scale(.88); filter: blur(12px);
+  transition: transform 1.4s cubic-bezier(.2,.7,.2,1), filter 1.2s ease;
+  /* soft edges melt into the night sky */
+  -webkit-mask-image: linear-gradient(#0000, #000 10%, #000 90%, #0000);
+  mask-image: linear-gradient(#0000, #000 10%, #000 90%, #0000);
+}
+.intro-video.show video { transform: none; filter: none; }
+.intro-video button {
+  position: absolute; right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  padding: .6rem 1.2rem; border: 1px solid #fff6; border-radius: 99px;
+  background: #ffffff1f; color: #fff;
+}
+
+/* Stickers on the opening page */
+.sticker {
+  position: absolute; z-index: 8; pointer-events: none; height: auto;
+  filter: drop-shadow(0 6px 8px #76536f55);
+  animation: sway 4s ease-in-out infinite;
+  transition: opacity .5s ease;
+}
+.sticker-kitty { width: 30%; top: -18%; right: -4%; --tilt: 10deg; }
+.sticker-bow { width: 22%; bottom: -9%; left: -3%; --tilt: -14deg; animation-delay: -2s; }
+.landing.opening .sticker { opacity: 0; }
+@keyframes sway {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt)); }
+  50% { transform: translateY(-9px) rotate(calc(var(--tilt) * .5)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker { animation: none; transform: rotate(var(--tilt)); }
+  .intro-video video { transform: none; filter: none; transition: none; }
+}

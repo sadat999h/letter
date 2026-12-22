@@ -9,8 +9,12 @@
   App.envelope.seal.addEventListener("click", async () => {
     if (state !== "closed") return;
     state = "opening";
+    App.intro.unlock();
     await App.envelope.open();
-    await App.letter.show();
+    await App.intro.play();
+    const letter = App.letter.show();
+    App.intro.hide();
+    await letter;
     state = "reading";
   });
 
