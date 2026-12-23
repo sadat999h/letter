@@ -30,4 +30,5 @@
     state = "closed";
     App.envelope.seal.focus({ preventScroll: true });
   });
+  App.intro.play();
 })();
