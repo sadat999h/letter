@@ -46,6 +46,7 @@ window.LETTER = {
 
   finale: {
     readButton: "I've read your letter",
+    scrollHint: "Scroll down",
     title: "And one last thing",
     message: "However far the day takes you, there is always a light left on for you here.",
     replay: "Open it again",

@@ -24,3 +24,7 @@ Then open http://localhost:8000.
 ## Deploy on Vercel
 
 Framework preset: Other. No build command.
+
+## Closing screen
+
+After "I've read your letter", a pixel-art red rose blooms. Scrolling shrinks it and reveals the closing message word by word. The rose is drawn in `js/pixelblast.js`; the word reveal is `js/scrollreveal.js`. On very short screens, with reduced motion, or without WebGL, the rose and text are simply shown.

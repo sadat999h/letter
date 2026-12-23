@@ -15,7 +15,6 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/envelope.css">
   <link rel="stylesheet" href="css/letter.css">
-  <link rel="stylesheet" href="css/intro.css">
 </head>
 <body>
   <div class="sky" aria-hidden="true">
@@ -31,8 +30,6 @@
       </header>
 
       <div class="envelope" id="envelope">
-        <img class="sticker sticker-kitty" src="stickers/kitty.webp" alt="" width="512" height="512">
-        <img class="sticker sticker-bow" src="stickers/bow.webp" alt="" width="512" height="512">
         <div class="env-float">
           <div class="env-ground"></div>
           <div class="env-back"></div>
@@ -90,19 +87,18 @@
     </section>
 
     <section class="screen finale" id="finale" hidden aria-labelledby="finaleTitle">
-      <div class="hearts" id="hearts" aria-hidden="true"></div>
-      <div class="finale-card">
-        <h2 id="finaleTitle" tabindex="-1" data-text="finale.title"></h2>
-        <p data-text="finale.message"></p>
-        <button type="button" class="pill primary" id="replayButton" data-text="finale.replay"></button>
+      <div class="finale-stage" id="finaleStage">
+        <canvas class="rose-canvas" id="roseCanvas" aria-hidden="true"></canvas>
+        <div class="hearts" id="hearts" aria-hidden="true"></div>
+        <div class="finale-card">
+          <h2 id="finaleTitle" tabindex="-1" data-text="finale.title"></h2>
+          <p id="finaleMessage" data-text="finale.message"></p>
+          <button type="button" class="pill primary" id="replayButton" data-text="finale.replay"></button>
+        </div>
+        <p class="rose-hint" id="roseHint" data-text="finale.scrollHint"></p>
       </div>
     </section>
   </main>
-
-  <div class="intro-video" id="introVideo">
-    <video src="video/intro.mp4" preload="auto" playsinline></video>
-    <button type="button">Tap to begin ♥</button>
-  </div>
 
   <div class="music" id="music" hidden>
     <button type="button" class="pill" id="musicButton" aria-pressed="false">♫ <span id="musicLabel"></span></button>
@@ -127,8 +123,9 @@
   <script src="js/gallery.js"></script>
   <script src="js/secret.js"></script>
   <script src="js/music.js"></script>
+  <script src="js/pixelblast.js"></script>
+  <script src="js/scrollreveal.js"></script>
   <script src="js/finale.js"></script>
-  <script src="js/intro.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
