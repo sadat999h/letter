@@ -1,4 +1,3 @@
-
 /* =========================================
    LANDING PAGE
 ========================================= */
@@ -563,3 +562,8 @@
 .flap-sticker { right: 3.5%; top: 5%; width: 17%; rotate: 12deg; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: translateZ(2px); }
 .front-sticker { z-index: 6; left: 3.5%; bottom: 6%; width: 19%; rotate: -10deg; transition: opacity .5s; }
 
+
+.landing.arriving .envelope { animation: descend 1.7s cubic-bezier(.2,.8,.25,1) backwards; }
+.landing.arriving .intro, .landing.arriving .hint { animation: fade-in 1.4s ease .5s backwards; }
+@keyframes descend { from { transform: translateY(-115vh) rotate(-7deg); } 70% { transform: translateY(1.5%) rotate(1deg); } }
+@keyframes fade-in { from { opacity: 0; } }
