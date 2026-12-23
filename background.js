@@ -1,4 +1,3 @@
-
 /* =========================================
    DREAMY BACKGROUND + FLOATING STARS
 ========================================= */
@@ -36,9 +35,11 @@ window.App = {
   // Remove previously generated stars
   layer.replaceChildren();
 
-  const totalStars = 30;
-  const largeStars = 8;
-  const mediumStars = 10;
+  // Fewer stars on small screens keeps phones smooth
+  const small = window.matchMedia("(max-width: 640px)").matches;
+  const totalStars = small ? 18 : 30;
+  const largeStars = small ? 5 : 8;
+  const mediumStars = small ? 6 : 10;
 
   for (let i = 0; i < totalStars; i++) {
     const star = document.createElement("span");
