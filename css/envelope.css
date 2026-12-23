@@ -558,3 +558,8 @@
       drop-shadow(0 0 10px #e58fb0);
   }
 }
+
+.sticker { position: absolute; display: block; height: auto; pointer-events: none; user-select: none; filter: drop-shadow(0 2px 2px #76536f55); }
+.flap-sticker { right: 3.5%; top: 5%; width: 17%; rotate: 12deg; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: translateZ(2px); }
+.front-sticker { z-index: 6; left: 3.5%; bottom: 6%; width: 19%; rotate: -10deg; transition: opacity .5s; }
+
