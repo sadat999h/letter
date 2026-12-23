@@ -28,17 +28,17 @@
 .gallery h2 { font: 700 2.4rem var(--hand); }
 .gallery ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 1.75rem; margin-top: 1.75rem; list-style: none; }
 .polaroid { width: min(100%, 260px); justify-self: center; padding: 10px 10px 14px; border-radius: 8px; background: #fffdfa; box-shadow: 0 16px 30px -14px #76536f80; rotate: var(--tilt); transition: rotate .35s, translate .35s, box-shadow .35s; }
-.polaroid:hover { rotate: 0deg; translate: 0 -8px; box-shadow: 0 24px 36px -14px #76536f80; }
+@media (hover: hover) { .polaroid:hover { rotate: 0deg; translate: 0 -8px; box-shadow: 0 24px 36px -14px #76536f80; } }
 .polaroid figure { margin: 0; }
 .polaroid img, .placeholder { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
 .placeholder { display: grid; place-items: center; font-size: 3.5rem; color: #fff; background: radial-gradient(circle at 70% 30%, #fff3e8 0 12%, transparent 13%), linear-gradient(160deg, var(--lavender), var(--rose)); }
 .polaroid figcaption { margin-top: .6rem; font: 700 1.3rem var(--hand); }
 
-.finale { position: relative; height: 330vh; height: 330dvh; }
+.finale { position: relative; height: 330vh; height: 330svh; }
 .finale.static { height: auto; }
-.finale-stage { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow: hidden; display: grid; place-items: center; padding: clamp(7rem, 24dvh, 12rem) 1rem 4.5rem; text-align: center; }
+.finale-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; place-items: center; padding: clamp(7rem, 24dvh, 12rem) 1rem 4.5rem; text-align: center; }
 .finale.static .finale-stage { position: relative; height: auto; min-height: 100vh; min-height: 100dvh; padding-bottom: 6rem; }
-.rose-canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
+.rose-canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; contain: strict; pointer-events: none; }
 .finale-card { position: relative; z-index: 1; max-width: 560px; }
 .finale h2 { font: 700 clamp(2.4rem, 9vw, 4rem)/1.2 var(--hand); color: var(--mauve); }
 .finale-card p { margin: 1.25rem 0 2.5rem; font: 500 clamp(1.3rem, 4vw, 1.8rem)/1.6 var(--display); text-wrap: balance; }
@@ -47,5 +47,5 @@
 .rose-hint::after { content: ""; width: 10px; height: 10px; border: solid var(--mauve); border-width: 0 2px 2px 0; transform: rotate(45deg); animation: nudge 1.6s ease-in-out infinite; }
 @keyframes nudge { 50% { translate: 0 6px; } }
 .hearts { position: absolute; inset: 0; pointer-events: none; }
-.hearts span { position: absolute; left: var(--x); bottom: -10%; font-size: var(--s); color: var(--c); animation: rise var(--d) linear var(--w) infinite both; }
+.hearts span { will-change: transform, opacity; position: absolute; left: var(--x); bottom: -10%; font-size: var(--s); color: var(--c); animation: rise var(--d) linear var(--w) infinite both; }
 @keyframes rise { 0% { opacity: 0; transform: translateY(0); } 15%, 70% { opacity: .85; } 100% { opacity: 0; transform: translate(var(--dx), -115vh) rotate(25deg); } }
