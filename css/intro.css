@@ -1,8 +1,8 @@
-.nyintro { position: fixed; inset: 0; z-index: 100; overflow: hidden; touch-action: manipulation;
+.nyintro { position: fixed; inset: 0; z-index: 100; overflow: hidden; touch-action: manipulation; overscroll-behavior: none; -webkit-user-select: none; user-select: none;
   background: radial-gradient(ellipse at 50% 55%, #fff3e8 0, transparent 55%), linear-gradient(160deg, var(--blush) 10%, var(--lavender) 90%);
   transition: opacity .9s ease; }
 .nyintro.leaving { opacity: 0; pointer-events: none; }
-.intro-night { position: absolute; inset: 0; background: linear-gradient(180deg, #1b1034 0%, #3a2356 55%, #6b3f6e 100%); transition: opacity 2.2s ease; }
+.intro-night { position: absolute; inset: 0; background: linear-gradient(180deg, #1b1034 0%, #3a2356 55%, #6b3f6e 100%); transition: opacity 2.2s ease; will-change: opacity; }
 .nyintro.dawn .intro-night { opacity: 0; }
 #introStars { position: absolute; inset: 0; }
 #introCanvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -23,7 +23,8 @@
 @keyframes pulse { 50% { opacity: .55; } }
 .fw { position: relative; width: clamp(46px, 14vw, 74px); padding: 0; border: 0; background: none; transition: transform .25s, opacity .8s, filter .8s; }
 .fw svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 8px #0006); }
-.fw:hover:not(:disabled), .fw:focus-visible { transform: translateY(-6px); }
+@media (hover: hover) { .fw:hover:not(:disabled) { transform: translateY(-6px); } }
+.fw:focus-visible { transform: translateY(-6px); }
 .fw.lit { pointer-events: none; }
 .fw.spent { opacity: .22; filter: grayscale(1); }
 .fuse-tip { position: absolute; left: 61.7%; top: 2.3%; width: 1px; height: 1px; }
@@ -42,3 +43,10 @@
 @media (pointer: fine) { .nyintro, .nyintro button { cursor: none; } }
 @media (max-height: 500px) { .intro-stage { padding-bottom: 6.5rem; padding-top: 3rem; } .fw { width: 38px; } .intro-hint { display: none; } }
 @media (prefers-reduced-motion: reduce) { .match { display: none; } .digit { transition: none; } }
+
+/* While the intro covers the page, freeze the animations underneath it */
+.intro-on .sky *, .intro-on .sky *::before, .intro-on .sky *::after,
+.intro-on .landing *, .intro-on .landing *::before, .intro-on .landing *::after { animation-play-state: paused !important; }
+
+/* Tablets and big screens: larger fireworks */
+@media (min-width: 700px) and (min-height: 620px) { .fw { width: 92px; } .intro-hint { font-size: 1rem; } .skip { font-size: 1rem; } }
