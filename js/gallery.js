@@ -22,6 +22,7 @@
     if (photo.src) {
       picture = new Image();
       picture.loading = "lazy";
+      picture.decoding = "async";
       picture.alt = photo.alt || photo.caption;
       picture.onerror = () => picture.replaceWith(placeholder());
       picture.src = photo.src;
