@@ -7,11 +7,13 @@
   <meta name="darkreader-lock">
   <meta name="color-scheme" content="only light">
   <meta name="theme-color" content="#FCE4EC">
+  <meta name="format-detection" content="telephone=no">
   <title>A little letter for you</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500&display=swap"></noscript>
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/envelope.css">
   <link rel="stylesheet" href="css/letter.css">
@@ -61,8 +63,8 @@
               <path d="M0 400 272 199Q300 180 328 199L600 400" fill="none" stroke="#fff3ee" stroke-width="2" opacity=".8"/>
             </g>
           </svg>
-          <div class="env-flap" id="envFlap"><div class="face outer"></div><div class="face lining"></div><img class="sticker flap-sticker" src="stickers/bow.png" alt="" draggable="false"></div>
-          <img class="sticker front-sticker" src="stickers/face.png" alt="" draggable="false">
+          <div class="env-flap" id="envFlap"><div class="face outer"></div><div class="face lining"></div><img class="sticker flap-sticker" src="stickers/bow-256.webp" width="256" height="161" alt="" draggable="false" decoding="async"></div>
+          <img class="sticker front-sticker" src="stickers/face-256.webp" width="256" height="182" alt="" draggable="false" decoding="async">
           <button class="seal" id="seal" type="button" aria-label="Open the letter">
             <svg viewBox="0 0 100 92" aria-hidden="true">
               <defs><radialGradient id="wax" cx=".35" cy=".28" r=".85"><stop stop-color="#efb4c8"/><stop offset=".55" stop-color="#cc7896"/><stop offset="1" stop-color="#9c4f70"/></radialGradient></defs>
@@ -131,17 +133,17 @@
 
   <noscript><p class="noscript">Please turn on JavaScript to open your letter.</p></noscript>
 
-  <script src="js/content.js"></script>
-  <script src="js/background.js"></script>
-  <script src="js/envelope.js"></script>
-  <script src="js/letter.js"></script>
-  <script src="js/gallery.js"></script>
-  <script src="js/secret.js"></script>
-  <script src="js/music.js"></script>
-  <script src="js/pixelblast.js"></script>
-  <script src="js/scrollreveal.js"></script>
-  <script src="js/finale.js"></script>
-  <script src="js/intro.js"></script>
-  <script src="js/app.js"></script>
+  <script defer src="js/content.js"></script>
+  <script defer src="js/background.js"></script>
+  <script defer src="js/envelope.js"></script>
+  <script defer src="js/letter.js"></script>
+  <script defer src="js/gallery.js"></script>
+  <script defer src="js/secret.js"></script>
+  <script defer src="js/music.js"></script>
+  <script defer src="js/pixelblast.js"></script>
+  <script defer src="js/scrollreveal.js"></script>
+  <script defer src="js/finale.js"></script>
+  <script defer src="js/intro.js"></script>
+  <script defer src="js/app.js"></script>
 </body>
 </html>
