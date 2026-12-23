@@ -19,30 +19,21 @@
   let shown = false;
   let queued = 0;
   let size = {};
-  let sectionTop = 0;
-  let range = 0;
-  let lastW = 0;
-  let lastH = 0;
 
   // The page is pinned and scrubbed by scrolling, unless the screen is too short,
   // motion is reduced or WebGL is missing. Then everything is simply visible.
   function measure() {
-    lastW = window.innerWidth;
-    lastH = window.innerHeight;
     const pinned = Boolean(rose) && !App.reduced() && window.innerHeight >= 480;
     section.classList.toggle("static", !pinned);
     hint.hidden = !pinned;
     canvas.hidden = !rose;
     const width = stage.clientWidth;
-    const view = stage.clientHeight || window.innerHeight;
-    sectionTop = section.getBoundingClientRect().top + window.scrollY;
-    range = Math.max(0, section.offsetHeight - view);
-    const full = Math.min(view * 0.6, width * 1.15, 540);
+    const full = Math.min(window.innerHeight * 0.6, width * 1.15, 540);
     const small = Math.min(full * 0.34, 150);
     const pad = parseFloat(getComputedStyle(stage).paddingTop);
     size = {
       pinned, width, full, small,
-      startY: view * 0.46,
+      startY: window.innerHeight * 0.46,
       endY: Math.max(small / 2 + 12, pad - 24 - small / 2),
     };
     if (rose) {
@@ -56,7 +47,8 @@
     if (!shown) return;
     let p = 1;
     if (size.pinned) {
-      p = range > 0 ? clamp((window.scrollY - sectionTop) / range) : 1;
+      const range = section.offsetHeight - window.innerHeight;
+      p = range > 0 ? clamp(-section.getBoundingClientRect().top / range) : 1;
     }
     const mini = smooth(clamp(p / 0.45));
     rose?.setPose(size.width / 2, size.startY + (size.endY - size.startY) * mini, size.full + (size.small - size.full) * mini, mini);
@@ -72,15 +64,10 @@
   }
 
   const schedule = () => { if (!queued) queued = requestAnimationFrame(update); };
-  // Phones fire resize while the address bar slides in and out; ignore those.
-  const onResize = () => {
-    if (window.innerWidth === lastW && Math.abs(window.innerHeight - lastH) < 160) return;
-    measure();
-    schedule();
-  };
+  const onResize = () => { measure(); schedule(); };
   // Tabbing to the button before it has appeared brings the end of the page into view.
   const onFocus = () => {
-    if (size.pinned) window.scrollTo({ top: sectionTop + range, behavior: App.reduced() ? "auto" : "smooth" });
+    if (size.pinned) window.scrollTo({ top: section.offsetHeight - window.innerHeight, behavior: App.reduced() ? "auto" : "smooth" });
   };
 
   App.finale = {
