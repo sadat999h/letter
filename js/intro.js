@@ -88,7 +88,8 @@
   })();
 
   /* ---------- sky ---------- */
-  for (let i = 0; i < 46; i++) {
+  const starCount = window.innerWidth < 640 ? 26 : 44;
+  for (let i = 0; i < starCount; i++) {
     const s = document.createElement("span");
     s.className = "sparkle";
     s.style.cssText = `left:${App.random(1, 98)}%;top:${App.random(1, 80)}%;--s:${App.random(5, 12)}px;--d:${App.random(3, 7)}s;--w:-${App.random(0, 7)}s`;
@@ -110,10 +111,10 @@
   const particles = [];
   const rockets = [];
   const burning = [];
-  let W = 0, H = 0, dpr = 1, raf = 0, last = 0, ended = false;
+  let W = 0, H = 0, dpr = 1, raf = 0, last = 0, ended = false, dirty = false;
 
   const resize = () => {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     W = window.innerWidth;
     H = window.innerHeight;
     canvas.width = Math.round(W * dpr);
@@ -136,6 +137,13 @@
     if (ended) return;
     const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
     last = now;
+    if (pending.on) { matchAt(pending.x, pending.y); pending.on = false; }
+    if (!particles.length && !rockets.length && !burning.length) {
+      if (dirty) { g.clearRect(0, 0, canvas.width, canvas.height); dirty = false; }
+      raf = requestAnimationFrame(frame);
+      return;
+    }
+    dirty = true;
     g.clearRect(0, 0, canvas.width, canvas.height);
     const cell = 3;
     const square = (x, y, size, color, alpha) => {
@@ -173,9 +181,11 @@
   };
 
   /* ---------- the match ---------- */
+  const pending = { x: 0, y: 0, on: false };
   const matchAt = (x, y) => { match.style.transform = `translate(${x - 12}px, ${y - 2}px) rotate(-16deg)`; };
   let snapped = 0;
-  const onPointer = (e) => { if (!snapped) matchAt(e.clientX, e.clientY); };
+  // The match is moved once per frame, however many pointer events arrive
+  const onPointer = (e) => { if (!snapped) { pending.x = e.clientX; pending.y = e.clientY; pending.on = true; } };
   const tipOf = (btn) => {
     const r = btn.querySelector(".fuse-tip").getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
@@ -284,19 +294,21 @@
     window.removeEventListener("pointermove", onPointer);
     window.removeEventListener("pointerdown", onPointer);
     root.classList.add("leaving");
+    document.body.classList.remove("intro-on");
     landing.inert = false;
     if (!App.reduced()) {
       landing.classList.add("arriving");
       landing.querySelector(".envelope").addEventListener("animationend", () => landing.classList.remove("arriving"), { once: true });
     }
     await App.wait(900);
-    root.hidden = true;
+    root.remove();
     App.envelope.seal.focus({ preventScroll: true });
   };
 
   App.intro = {
     play() {
       landing.inert = true;
+      document.body.classList.add("intro-on");
       resize();
       window.addEventListener("resize", resize);
       window.addEventListener("pointermove", onPointer, { passive: true });
