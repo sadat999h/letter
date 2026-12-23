@@ -319,6 +319,11 @@ void main() {
     const still = App.reduced();
 
     const pose = { x: 0, y: 0, size: 300, mini: 0, block: 4 };
+    // The shader runs once per screen pixel, so very large screens are drawn at a
+    // lower resolution and scaled up. It also lowers itself if the device is slow.
+    const MAX_PIXELS = 800000;
+    let cssW = 1, cssH = 1, scale = 1, quality = 1, ema = 0.016, counted = 0;
+    const scaledClicks = new Float32Array(MAX_CLICKS * 2);
     const pointer = { x: 0, y: 0, inside: false };
     const mouse = { x: 0, y: 0 };
     const clickPos = new Float32Array(MAX_CLICKS * 2).fill(-1);
@@ -344,19 +349,20 @@ void main() {
       gl.uniform2f(u.uRes, canvas.width, canvas.height);
       gl.uniform1f(u.uTime, timeOffset + elapsed * 0.5);
       gl.uniform1f(u.uClock, clock);
-      gl.uniform1f(u.uBlock, pose.block);
-      gl.uniform2f(u.uCenter, pose.x, canvas.height - pose.y);
-      gl.uniform1f(u.uSize, pose.size);
+      gl.uniform1f(u.uBlock, pose.block * scale);
+      gl.uniform2f(u.uCenter, pose.x * scale, (cssH - pose.y) * scale);
+      gl.uniform1f(u.uSize, pose.size * scale);
       gl.uniform1f(u.uIntro, intro);
       gl.uniform1f(u.uMini, pose.mini);
       gl.uniform1f(u.uTwinkle, still ? 0 : 0.25);
       gl.uniform1f(u.uGlow, 0.9);
       gl.uniform1f(u.uSoftness, 0.6);
       gl.uniform2f(u.uDrift, driftX, driftY);
-      gl.uniform2f(u.uMouse, mouse.x, mouse.y);
-      gl.uniform1f(u.uMouseR, 140);
+      gl.uniform2f(u.uMouse, mouse.x * scale, mouse.y * scale);
+      gl.uniform1f(u.uMouseR, 140 * scale);
       gl.uniform1f(u.uPresence, presence);
-      gl.uniform2fv(u.uClickPos, clickPos);
+      for (let k = 0; k < clickPos.length; k++) scaledClicks[k] = clickPos[k] < 0 ? -1 : clickPos[k] * scale;
+      gl.uniform2fv(u.uClickPos, scaledClicks);
       gl.uniform1fv(u.uClickAge, clickAge);
       gl.bindVertexArray(vao);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -381,6 +387,16 @@ void main() {
       presence += ((pointer.inside ? 1 : 0) - presence) * (1 - Math.exp(-dt / 0.25));
       if (intro < 1) intro = Math.min(1, intro + dt / INTRO_SECONDS);
       draw();
+      // If frames keep taking too long, draw fewer pixels
+      if (dt > 0) {
+        ema = ema * 0.9 + dt * 0.1;
+        if (++counted > 60 && ema > 0.026 && quality > 0.5) {
+          quality *= 0.8;
+          counted = 0;
+          ema = 0.016;
+          resize();
+        }
+      }
       raf = requestAnimationFrame(frame);
     };
 
@@ -422,8 +438,16 @@ void main() {
 
     const resize = () => {
       const box = canvas.parentElement;
-      canvas.width = Math.max(1, box.clientWidth);
-      canvas.height = Math.max(1, box.clientHeight);
+      cssW = Math.max(1, box.clientWidth);
+      cssH = Math.max(1, box.clientHeight);
+      scale = Math.min(1, Math.sqrt(MAX_PIXELS / (cssW * cssH))) * quality;
+      const w = Math.max(1, Math.round(cssW * scale));
+      const h = Math.max(1, Math.round(cssH * scale));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      canvas.style.imageRendering = scale < 0.99 ? "auto" : "pixelated";
       draw();
     };
     const observer = new ResizeObserver(resize);
