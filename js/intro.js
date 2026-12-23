@@ -137,7 +137,7 @@
     if (ended) return;
     const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
     last = now;
-    if (pending.on) { matchAt(pending.x, pending.y); pending.on = false; }
+    glide(dt);
     if (!particles.length && !rockets.length && !burning.length) {
       if (dirty) { g.clearRect(0, 0, canvas.width, canvas.height); dirty = false; }
       raf = requestAnimationFrame(frame);
@@ -181,11 +181,23 @@
   };
 
   /* ---------- the match ---------- */
-  const pending = { x: 0, y: 0, on: false };
+  const target = { x: 0, y: 0 };
+  const pos = { x: 0, y: 0 };
   const matchAt = (x, y) => { match.style.transform = `translate(${x - 12}px, ${y - 2}px) rotate(-16deg)`; };
   let snapped = 0;
-  // The match is moved once per frame, however many pointer events arrive
-  const onPointer = (e) => { if (!snapped) { pending.x = e.clientX; pending.y = e.clientY; pending.on = true; } };
+  const onPointer = (e) => {
+    target.x = e.clientX;
+    // On touch screens the flame sits above the finger, so it is not hidden
+    target.y = e.clientY - (e.pointerType === "touch" ? 40 : 0);
+  };
+  // Each frame the match eases part of the way to the pointer
+  const glide = (dt) => {
+    if (snapped) return;
+    const k = 1 - Math.exp(-dt / 0.05);
+    pos.x += (target.x - pos.x) * k;
+    pos.y += (target.y - pos.y) * k;
+    matchAt(pos.x, pos.y);
+  };
   const tipOf = (btn) => {
     const r = btn.querySelector(".fuse-tip").getBoundingClientRect();
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
@@ -229,6 +241,7 @@
     const tip = tipOf(btn);
     snapped++;
     match.classList.add("snap");
+    Object.assign(pos, tip);
     matchAt(tip.x, tip.y);
     sound.strike();
     await sleep(220);
@@ -313,7 +326,9 @@
       window.addEventListener("resize", resize);
       window.addEventListener("pointermove", onPointer, { passive: true });
       window.addEventListener("pointerdown", onPointer, { passive: true });
-      matchAt(W / 2 + 40, H * 0.42);
+      Object.assign(target, { x: W / 2 + 40, y: H * 0.42 });
+      Object.assign(pos, target);
+      matchAt(pos.x, pos.y);
       skip.addEventListener("click", end);
       if (!App.reduced()) raf = requestAnimationFrame(frame);
     },
