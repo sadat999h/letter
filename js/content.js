@@ -1,6 +1,13 @@
 /* Everything your visitor reads lives here. Edit the text between the quotes.
    Nothing else needs to change. */
 window.LETTER = {
+  intro: {
+    year: "2027",
+    hint: "Tap a firework to light it",
+    skip: "Skip",
+    message: "27 just a number and you will always be my sweetuuu, my heart, and my favorite part of every single day",
+  },
+
   landing: {
     whisper: "Somewhere between a thought and a feeling...",
     title: "A little letter for you.",
