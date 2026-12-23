@@ -18,6 +18,8 @@ App.scrollReveal = (el, { baseOpacity = 0.1, blurStrength = 4, baseRotation = 3,
     pieces.push(word);
   }
   const total = span + Math.max(0, pieces.length - 1) * stagger;
+  const last = pieces.map(() => -1);
+  let lastRotate = null;
   const clamp = (v) => Math.min(1, Math.max(0, v));
 
   return {
@@ -25,10 +27,14 @@ App.scrollReveal = (el, { baseOpacity = 0.1, blurStrength = 4, baseRotation = 3,
       const at = progress * total;
       pieces.forEach((piece, i) => {
         const t = clamp((at - i * stagger) / span);
+        const key = Math.round(t * 200);
+        if (key === last[i]) return;
+        last[i] = key;
         piece.style.opacity = t >= 1 ? "" : (baseOpacity + (1 - baseOpacity) * t).toFixed(3);
         piece.style.filter = t >= 1 || !blurStrength ? "" : `blur(${(blurStrength * (1 - t)).toFixed(2)}px)`;
       });
-      el.style.transform = progress >= 1 || !baseRotation ? "" : `rotate(${(baseRotation * (1 - progress)).toFixed(2)}deg)`;
+      const rotate = progress >= 1 || !baseRotation ? "" : `rotate(${(baseRotation * (1 - progress)).toFixed(2)}deg)`;
+      if (rotate !== lastRotate) { el.style.transform = rotate; lastRotate = rotate; }
     },
     destroy() {
       el.textContent = original;
