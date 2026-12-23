@@ -1,4 +1,4 @@
-.nyintro { position: fixed; inset: 0; z-index: 100; overflow: hidden; touch-action: manipulation; overscroll-behavior: none; -webkit-user-select: none; user-select: none;
+.nyintro { position: fixed; inset: 0; z-index: 100; overflow: hidden; touch-action: none; overscroll-behavior: none; -webkit-user-select: none; user-select: none;
   background: radial-gradient(ellipse at 50% 55%, #fff3e8 0, transparent 55%), linear-gradient(160deg, var(--blush) 10%, var(--lavender) 90%);
   transition: opacity .9s ease; }
 .nyintro.leaving { opacity: 0; pointer-events: none; }
