@@ -4,6 +4,7 @@
 
 .landing {
   --w: min(560px, 86vw, 68vh);
+  --w: min(560px, 86vw, 68dvh);
   --h: calc(var(--w) / 1.5);
 
   min-height: 100vh;
@@ -15,7 +16,11 @@
   justify-content: center;
 
   gap: clamp(2rem, 6vh, 3.5rem);
-  padding: 2rem 1rem;
+  padding:
+    max(2rem, env(safe-area-inset-top))
+    max(1rem, env(safe-area-inset-right))
+    max(2rem, env(safe-area-inset-bottom))
+    max(1rem, env(safe-area-inset-left));
 
   text-align: center;
   overflow: hidden;
@@ -80,22 +85,55 @@
   inset: 0;
 
   animation: magicalFloat 5s ease-in-out infinite;
+  will-change: transform;
+}
 
-  filter:
-    drop-shadow(0 0 9px #ffffffcc)
-    drop-shadow(0 0 20px #dfa6bc88)
-    drop-shadow(0 15px 22px #c9829e55);
+/* Soft glow around the envelope. These are drawn once and only their
+   opacity changes, so hover and opening stay smooth. */
+.env-float::before,
+.env-float::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 3.2%;
+  pointer-events: none;
+}
 
-  transition: filter .5s ease;
+.env-float::before {
+  box-shadow:
+    0 0 20px 3px #ffffffaa,
+    0 0 42px 8px #dfa6bc77,
+    0 22px 30px -6px #c9829e66;
+  transition: opacity .5s ease;
+}
+
+.env-float::after {
+  box-shadow:
+    0 0 30px 8px #ffffff,
+    0 0 56px 14px #dfa6bcaa,
+    0 26px 36px -6px #c9829e77;
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+@media (hover: hover) {
+  .envelope:hover .env-float::after {
+    opacity: 1;
+  }
 }
 
 /* Pause floating during opening */
 
 .landing.opening .env-float {
   animation-play-state: paused;
+}
 
-  filter:
-    drop-shadow(0 10px 20px #76536f44);
+.landing.opening .env-float::before {
+  opacity: .45;
+}
+
+.landing.opening .env-float::after {
+  opacity: 0;
 }
 
 /* Floating motion */
@@ -108,15 +146,6 @@
   50% {
     transform: translateY(-16px) rotate(.3deg);
   }
-}
-
-/* Hover glow */
-
-.envelope:hover .env-float {
-  filter:
-    drop-shadow(0 0 15px #ffffff)
-    drop-shadow(0 0 28px #dfa6bcaa)
-    drop-shadow(0 18px 28px #c9829e66);
 }
 
 /* =========================================
@@ -134,9 +163,8 @@
 
   border-radius: 50%;
 
-  background: #76536f55;
-
-  filter: blur(18px);
+  background: radial-gradient(ellipse at center, #76536f66 0, #76536f33 38%, transparent 70%);
+  will-change: transform, opacity;
 
   transform-origin: center;
 
@@ -374,70 +402,68 @@
 
   background: none;
   border-radius: 50%;
+  isolation: isolate;
 
   transform: translate(-50%, -50%);
 
   transition:
     transform .45s ease,
-    opacity .5s ease,
-    filter .45s ease;
-
-  filter:
-    drop-shadow(0 0 7px #f6a9c5)
-    drop-shadow(0 0 15px #e58fb088)
-    drop-shadow(0 5px 6px #76536f55);
-
-  animation: sealGlow 2.8s ease-in-out infinite;
+    opacity .5s ease;
 }
 
 .seal svg {
   display: block;
   width: 100%;
 
+  filter: drop-shadow(0 5px 6px #76536f55);
   animation: beat 2.8s ease-in-out infinite;
 }
 
-/* Permanent breathing glow */
+/* Breathing glow: a gradient whose opacity and size change (GPU only) */
+
+.seal::before,
+.seal::after {
+  content: "";
+  position: absolute;
+  inset: -45%;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.seal::before {
+  background: radial-gradient(circle, #ffffffcc 0, #f6a9c5aa 24%, #e58fb055 46%, transparent 68%);
+  animation: sealGlow 2.8s ease-in-out infinite;
+}
+
+.seal::after {
+  inset: -70%;
+  background: radial-gradient(circle, #ffffff 0, #f3a0c0cc 26%, #e58fb066 48%, transparent 68%);
+  opacity: 0;
+  transition: opacity .35s ease;
+}
 
 @keyframes sealGlow {
-  0%, 100% {
-    filter:
-      drop-shadow(0 0 7px #f6a9c5)
-      drop-shadow(0 0 14px #e58fb088)
-      drop-shadow(0 5px 6px #76536f55);
-  }
-
-  50% {
-    filter:
-      drop-shadow(0 0 13px #ffffff)
-      drop-shadow(0 0 25px #e58fb0)
-      drop-shadow(0 0 38px #e58fb066);
-  }
+  0%, 100% { opacity: .5; transform: scale(.92); }
+  50%      { opacity: 1;  transform: scale(1.12); }
 }
 
-/* Heart hover */
+@media (hover: hover) {
+  .seal:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
 
-.seal:hover {
-  transform:
-    translate(-50%, -50%)
-    scale(1.08);
-
-  filter:
-    drop-shadow(0 0 15px #ffffff)
-    drop-shadow(0 0 28px #e58fb0)
-    drop-shadow(0 0 40px #dfa6bc);
+  .seal:hover::after {
+    opacity: 1;
+  }
 }
-
-/* Existing click glow */
 
 .seal.glow {
-  transform:
-    translate(-50%, -50%)
-    scale(1.2);
+  transform: translate(-50%, -50%) scale(1.2);
+}
 
-  filter:
-    drop-shadow(0 0 18px #fff)
-    drop-shadow(0 0 30px #e58fb0);
+.seal.glow::after {
+  opacity: 1;
 }
 
 /* Seal disappears on opening */
@@ -486,11 +512,6 @@
   left: 0;
   top: 0;
 
-  background: #fff;
-
-  filter:
-    drop-shadow(0 0 5px #c9688f);
-
   animation: burst .9s ease-out forwards;
 }
 
@@ -519,7 +540,8 @@
 
 @media (max-height: 560px) and (orientation: landscape) {
   .landing {
-    --w: min(360px, 60vh * 1.3);
+    --w: min(360px, 78vh);
+    --w: min(360px, 78dvh);
 
     gap: 1rem;
     padding-block: 1rem;
@@ -542,19 +564,14 @@
   .env-float,
   .env-ground,
   .seal,
-  .seal svg {
+  .seal svg,
+  .seal::before {
     animation: none !important;
   }
 
-  .env-float {
-    filter:
-      drop-shadow(0 0 10px #dfa6bc88)
-      drop-shadow(0 12px 20px #c9829e55);
-  }
-
-  .seal {
-    filter:
-      drop-shadow(0 0 10px #e58fb0);
+  .seal::before {
+    animation: none !important;
+    opacity: .8;
   }
 }
 
@@ -567,3 +584,29 @@
 .landing.arriving .intro, .landing.arriving .hint { animation: fade-in 1.4s ease .5s backwards; }
 @keyframes descend { from { transform: translateY(-115vh) rotate(-7deg); } 70% { transform: translateY(1.5%) rotate(1deg); } }
 @keyframes fade-in { from { opacity: 0; } }
+
+/* Tablets and large screens: a bigger envelope */
+@media (min-width: 700px) and (min-height: 620px) {
+  .landing {
+    --w: min(660px, 72vw, 60vh);
+    --w: min(660px, 72vw, 60dvh);
+  }
+
+  .whisper {
+    font-size: 2.1rem;
+  }
+
+  .landing h1 {
+    font-size: clamp(2.6rem, 5vw, 3.8rem);
+  }
+}
+
+/* Only promote layers while they move */
+.landing.opening .env-flap,
+.landing.opening .env-letter {
+  will-change: transform;
+}
+
+.landing.arriving .envelope {
+  will-change: transform;
+}
