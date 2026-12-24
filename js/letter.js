@@ -26,13 +26,22 @@
   const STAR_COLORS = ["#e0ad3f", "#e27fa6", "#a98bd8", "#7fa6d9"];
 
   const COLORS = ["#f0789f", "#ffb347", "#ff9aa8", "#ffd27a"];
+  // Stars already on the paper stay where they are. A taller paper only gets new ones below.
+  let starW = 0, starH = 0;
+  const addStars = (w, h) => {
+    if (w !== starW) { stars.innerHTML = ""; starW = w; starH = 0; }
+    if (h <= starH) return;
+    // One dot for roughly every 4000 square pixels of paper
+    stars.insertAdjacentHTML("beforeend", Array.from({ length: Math.round((w * (h - starH)) / 4000) }, (_, i) =>
+      `<span class="star" style="left:${App.random(2, 98)}%;top:${App.random(starH, h)}px;--s:${App.random(2, 4)}px;--c:${STAR_COLORS[i % 4]};--d:${App.random(1.8, 3.6)}s;--w:-${App.random(0, 3)}s"></span>`
+    ).join(""));
+    starH = h;
+  };
+
   const hang = () => {
     const w = paper.offsetWidth, h = paper.offsetHeight;
     if (!w || !h) return;
-    // One dot for roughly every 4000 square pixels of paper
-    stars.innerHTML = Array.from({ length: Math.round((w * h) / 4000) }, (_, i) =>
-      `<span class="star" style="left:${App.random(2, 98)}%;top:${App.random(1, 99)}%;--s:${App.random(2, 4)}px;--c:${STAR_COLORS[i % 4]};--d:${App.random(1.8, 3.6)}s;--w:-${App.random(0, 3)}s"></span>`
-    ).join("");
+    addStars(w, h);
     const edge = parseFloat(getComputedStyle(paper).paddingLeft) / 2;
     const corners = [[edge, edge], [w - edge, edge], [w - edge, h - edge], [edge, h - edge]];
     const points = [];
@@ -56,7 +65,14 @@
         `<span class="bulb" style="left:${x}px;top:${y}px;--c:${COLORS[i % 4]};--w:-${(i % 3) * 0.6}s"></span>`
       ).join("");
   };
-  new ResizeObserver(hang).observe(paper);
+  // While the hidden note slides open, the size changes on every frame.
+  // Redraw once, after it has stopped, so the slide stays smooth.
+  let timer = 0;
+  new ResizeObserver(() => {
+    clearTimeout(timer);
+    if (!lights.firstChild) hang();
+    else timer = setTimeout(hang, 120);
+  }).observe(paper);
 
   App.letter = {
     async show() {
