@@ -47,7 +47,7 @@ window.LETTER = {
   music: {
     // Put a song in the audio folder, then write e.g. "audio/our-song.mp3".
     // While this is empty, no music button is shown.
-    src: "https://github.com/sadat999h/letter/blob/main/audio/Tumi.mp3",
+    src: "audio/Tumi.mp3",
     title: "Tumi(Dina)",
   },
 
