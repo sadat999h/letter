@@ -13,6 +13,51 @@
   }
   reading.querySelectorAll(".reveal").forEach((el, i) => (el.style.transitionDelay = `${i * 220}ms`));
 
+  // String lights: rebuilt whenever the paper changes size, so the spacing stays even
+  const lights = document.createElement("div");
+  lights.className = "lights";
+  lights.setAttribute("aria-hidden", "true");
+  paper.append(lights);
+  // First in the paper, so the words are painted on top of the glitter
+  const stars = document.createElement("div");
+  stars.className = "stars";
+  stars.setAttribute("aria-hidden", "true");
+  paper.prepend(stars);
+  const STAR_COLORS = ["#e0ad3f", "#e27fa6", "#a98bd8", "#7fa6d9"];
+
+  const COLORS = ["#f0789f", "#ffb347", "#ff9aa8", "#ffd27a"];
+  const hang = () => {
+    const w = paper.offsetWidth, h = paper.offsetHeight;
+    if (!w || !h) return;
+    // One dot for roughly every 4000 square pixels of paper
+    stars.innerHTML = Array.from({ length: Math.round((w * h) / 4000) }, (_, i) =>
+      `<span class="star" style="left:${App.random(2, 98)}%;top:${App.random(1, 99)}%;--s:${App.random(2, 4)}px;--c:${STAR_COLORS[i % 4]};--d:${App.random(1.8, 3.6)}s;--w:-${App.random(0, 3)}s"></span>`
+    ).join("");
+    const edge = parseFloat(getComputedStyle(paper).paddingLeft) / 2;
+    const corners = [[edge, edge], [w - edge, edge], [w - edge, h - edge], [edge, h - edge]];
+    const points = [];
+    corners.forEach(([x, y], i) => {
+      const [nx, ny] = corners[(i + 1) % 4];
+      const n = Math.max(1, Math.round(Math.hypot(nx - x, ny - y) / 38));
+      for (let k = 0; k < n; k++) points.push([x + ((nx - x) * k) / n, y + ((ny - y) * k) / n]);
+    });
+    // The wire sags a little towards the middle between two bulbs
+    let d = `M${points[0]}`;
+    points.forEach(([x, y], i) => {
+      const [nx, ny] = points[(i + 1) % points.length];
+      const mx = (x + nx) / 2, my = (y + ny) / 2;
+      const sx = x === nx ? Math.sign(w / 2 - mx) * 5 : 0;
+      const sy = y === ny ? Math.sign(h / 2 - my) * 5 : 0;
+      d += ` Q${mx + sx},${my + sy} ${nx},${ny}`;
+    });
+    lights.innerHTML =
+      `<svg width="${w}" height="${h}"><path d="${d}"/></svg>` +
+      points.map(([x, y], i) =>
+        `<span class="bulb" style="left:${x}px;top:${y}px;--c:${COLORS[i % 4]};--w:-${(i % 3) * 0.6}s"></span>`
+      ).join("");
+  };
+  new ResizeObserver(hang).observe(paper);
+
   App.letter = {
     async show() {
       const from = App.envelope.letter.getBoundingClientRect();
