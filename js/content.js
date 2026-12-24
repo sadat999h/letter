@@ -10,12 +10,12 @@ window.LETTER = {
 
   landing: {
     whisper: "Somewhere between a thought and a feeling...",
-    title: "A little letter for you.",
+    title: "A little love for you.",
     hint: "TAP THE HEART TO OPEN",
   },
 
   letter: {
-    greeting: "My dearest,",
+    greeting: "My sweetuuuu moniee ta ,",
     headline: "You are my favorite place to come back to.",
     // One entry per paragraph. Add or remove as many as you like.
     paragraphs: [
@@ -34,7 +34,7 @@ window.LETTER = {
 
   gallery: {
     show: true,
-    title: "Little moments",
+    title: " i hope so soon hehe 🤭🤭",
     // Put pictures in the photos folder, then write e.g. src: "photos/one.jpg".
     // An empty src shows a drawn placeholder.
     photos: [
