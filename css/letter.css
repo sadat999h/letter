@@ -30,11 +30,11 @@
 /* Two quick beats, then a rest */
 @keyframes heartbeat { 0%, 42%, 100% { transform: scale(1); opacity: .75; } 14% { transform: scale(1.3); opacity: 1; } 28% { transform: scale(1.18); opacity: 1; } 21% { transform: scale(1.04); opacity: .85; } }
 .secret button:hover .heart, .secret button[aria-expanded="true"] .heart { scale: 1.3; }
-.secret-note { position: relative; display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .6s ease, visibility .6s; }
-.secret-note > div { overflow: hidden; }
-.secret-note p { margin: .75rem 0 .25rem; padding: 1.25rem; border-radius: 14px; background: var(--lavender); font: 700 1.45rem/1.5 var(--hand); opacity: 0; transition: opacity .6s .15s; }
-.secret-note.open { grid-template-rows: 1fr; visibility: visible; }
-.secret-note.open p { opacity: 1; }
+.secret-note { position: relative; visibility: hidden; transition: visibility .7s; }
+/* The space is always reserved, so opening only fades and glides the message and the paper never resizes */
+.secret-note p { margin: .75rem 0 .25rem; padding: 1.25rem; border-radius: 14px; background: var(--lavender); font: 700 1.45rem/1.5 var(--hand); opacity: 0; transform: translateY(-14px) scale(.96); transition: opacity .7s ease, transform .7s cubic-bezier(.22, 1, .36, 1); }
+.secret-note.open { visibility: visible; }
+.secret-note.open p { opacity: 1; transform: none; }
 
 .gallery { margin: 4.5rem 0 3rem; }
 .gallery h2 { font: 700 2.4rem var(--hand); }
