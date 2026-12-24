@@ -5,6 +5,27 @@
     document.querySelector("#gallery").hidden = true;
     return;
   }
+  // The photos stay hidden until the Memories button is tapped
+  const gallery = document.querySelector("#gallery");
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "pill";
+  button.setAttribute("aria-controls", "gallery");
+  button.style.cssText = "display:block;width:fit-content;margin:2rem auto";
+  gallery.before(button);
+  gallery.style.marginTop = "0";
+  const set = (open) => {
+    gallery.hidden = !open;
+    button.textContent = open ? "Hide memories" : "♡ Memories";
+    button.setAttribute("aria-expanded", String(open));
+    if (open && !App.reduced()) {
+      gallery.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 600, easing: "ease-out" });
+    }
+  };
+  set(false);
+  button.addEventListener("click", () => set(gallery.hidden));
+  document.querySelector("#replayButton").addEventListener("click", () => set(false));
+
   const tilts = ["-3deg", "2deg", "-1.5deg", "3deg"];
   const placeholder = () => {
     const box = document.createElement("div");
