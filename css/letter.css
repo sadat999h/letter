@@ -3,6 +3,11 @@
 .paper-content { position: relative; padding: clamp(3.5rem, 9vw, 5rem) clamp(1.25rem, 7vw, 4.5rem) 2.5rem; border: 2px solid #dfa6bc; outline: 1px solid #dfa6bc88; outline-offset: 5px; border-radius: 6px; text-align: left; }
 .paper.arriving .paper-content { opacity: 0; }
 .paper-content { transition: opacity .4s; }
+/* While the paper grows out of the envelope, keep it light: no glitter, no bulbs, one clean layer. */
+.paper.arriving { will-change: transform; }
+.lights, .stars { transition: opacity .6s ease .1s; }
+.paper.arriving .lights, .paper.arriving .stars { opacity: 0; transition: none; }
+.paper.arriving .bulb, .paper.arriving .star { animation-play-state: paused; }
 /* String lights around the letter */
 .lights { position: absolute; inset: 0; pointer-events: none; }
 .lights svg { position: absolute; inset: 0; overflow: visible; fill: none; stroke: #b98a96; stroke-width: 1; }
