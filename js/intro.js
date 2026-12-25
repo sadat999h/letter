@@ -78,6 +78,68 @@
       crackle: () => play(() => {
         for (let i = 0; i < 14; i++) hush("highpass", 3500 + Math.random() * 3000, 0.7, 0.22, 0.002, 0.04 + Math.random() * 0.04, 0.12 + Math.random() * 0.8);
       }),
+      /* Waves on a beach: a swell of soft noise that rises, breaks with a little fizz, and pulls back */
+      sea: (() => {
+        let src, lowpass, swellGain, fizzGain, timer;
+        const swell = () => {
+          if (!ctx || !swellGain) return;
+          const t = ctx.currentTime;
+          swellGain.gain.cancelScheduledValues(t);
+          swellGain.gain.setValueAtTime(Math.max(swellGain.gain.value, 0.03), t);
+          swellGain.gain.linearRampToValueAtTime(1.0, t + 2.2);
+          swellGain.gain.linearRampToValueAtTime(0.5, t + 3.4);
+          swellGain.gain.exponentialRampToValueAtTime(0.03, t + 7);
+          lowpass.frequency.cancelScheduledValues(t);
+          lowpass.frequency.setValueAtTime(260, t);
+          lowpass.frequency.exponentialRampToValueAtTime(1500, t + 2.2);
+          lowpass.frequency.exponentialRampToValueAtTime(300, t + 6.5);
+          fizzGain.gain.cancelScheduledValues(t);
+          fizzGain.gain.setValueAtTime(0.0001, t + 1.6);
+          fizzGain.gain.linearRampToValueAtTime(0.16, t + 2.6);
+          fizzGain.gain.exponentialRampToValueAtTime(0.0001, t + 5.2);
+        };
+        return {
+          start: () => play(() => {
+            if (src) return;
+            src = ctx.createBufferSource();
+            src.buffer = noise;
+            src.loop = true;
+            lowpass = ctx.createBiquadFilter();
+            lowpass.type = "lowpass";
+            lowpass.Q.value = 0.5;
+            swellGain = ctx.createGain();
+            swellGain.gain.value = 0.03;
+            const bed = ctx.createGain();
+            bed.gain.value = 0.9;
+            const hp = ctx.createBiquadFilter();
+            hp.type = "highpass";
+            hp.frequency.value = 2800;
+            fizzGain = ctx.createGain();
+            fizzGain.gain.value = 0.0001;
+            src.connect(lowpass).connect(swellGain).connect(bed).connect(master);
+            src.connect(hp).connect(fizzGain).connect(master);
+            src.start();
+            swell();
+            timer = setInterval(swell, 7000);
+          }),
+          stop: () => {
+            clearInterval(timer);
+            if (!src || !ctx) return;
+            const t = ctx.currentTime;
+            const s = src;
+            src = null;
+            try {
+              swellGain.gain.cancelScheduledValues(t);
+              swellGain.gain.setValueAtTime(Math.max(swellGain.gain.value, 0.0001), t);
+              swellGain.gain.exponentialRampToValueAtTime(0.0001, t + 1);
+              fizzGain.gain.cancelScheduledValues(t);
+              fizzGain.gain.setValueAtTime(Math.max(fizzGain.gain.value, 0.0001), t);
+              fizzGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.8);
+              s.stop(t + 1.1);
+            } catch { /* sound is optional */ }
+          },
+        };
+      })(),
       twinkle: () => play(() => {
         for (let i = 0; i < 6; i++) {
           const f = 1200 + Math.random() * 1500;
@@ -273,6 +335,47 @@
     requestAnimationFrame(step);
   });
 
+  /* The sea rises from the bottom of the screen, uncovers the year, then
+     slides back down to rest as a shoreline with a line of foam. */
+  const sea = App.reduced() ? null : App.Heatwave(document.querySelector("#seaCanvas"), { introSeconds: 3.4 });
+  const seaEl = document.querySelector("#sea");
+  const foamEl = document.querySelector("#foam");
+  const timers = [];
+  const setTop = (px) => {
+    seaEl.style.setProperty("--top", `${px}px`);
+    foamEl.style.transform = `translateY(${px - 14}px)`;
+  };
+  const slide = (from, to, ms) => new Promise((resolve) => {
+    const start = performance.now();
+    const step = (now) => {
+      if (ended) return resolve();
+      const p = Math.min(1, (now - start) / ms);
+      const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      setTop(from + (to - from) * e);
+      if (p < 1) requestAnimationFrame(step); else resolve();
+    };
+    requestAnimationFrame(step);
+  });
+  const beach = async () => {
+    if (!sea) {
+      digitEls.forEach((el) => el.classList.add("on"));
+      await sleep(1200);
+      return;
+    }
+    setTop(-200);
+    root.classList.add("sea-on");
+    sea.start();
+    sound.sea.start();
+    digitEls.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      const delay = sea.reachTime((r.left + r.width / 2) / W, 1 - (r.top + r.height / 2) / H);
+      timers.push(setTimeout(() => el.classList.add("on"), delay * 1000 + 250));
+    });
+    await sleep(3000);
+    await slide(-200, H * 0.66, 2600);
+    guard();
+  };
+
   let reveal;
   const finale = async () => {
     await sleep(800);
@@ -287,7 +390,9 @@
     }
     await sleep(900);
     root.classList.add("dawn");
-    await sleep(2200);
+    digitEls.forEach((el) => el.classList.remove("on"));
+    await sleep(900);
+    await beach();
     reveal = App.scrollReveal(message, { baseRotation: 0, stagger: 0.12 });
     message.classList.add("show");
     if (App.reduced()) reveal.update(1);
@@ -301,6 +406,8 @@
   const end = async () => {
     if (ended) return;
     ended = true;
+    timers.forEach(clearTimeout);
+    sound.sea.stop();
     cancelAnimationFrame(raf);
     rockets.splice(0).forEach((r) => r.resolve());
     window.removeEventListener("resize", resize);
@@ -314,6 +421,7 @@
       landing.querySelector(".envelope").addEventListener("animationend", () => landing.classList.remove("arriving"), { once: true });
     }
     await App.wait(900);
+    sea?.stop();
     root.remove();
     App.envelope.seal.focus({ preventScroll: true });
   };
