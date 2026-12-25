@@ -5,7 +5,7 @@
 .paper-content { transition: opacity .4s; }
 /* While the paper grows out of the envelope, keep it light: no glitter, no bulbs, one clean layer. */
 .paper.arriving { will-change: transform; }
-.lights, .stars { transition: opacity .6s ease .1s; }
+.lights, .stars { transition: opacity .3s ease; }
 .paper.arriving .lights, .paper.arriving .stars { opacity: 0; transition: none; }
 .paper.arriving .bulb, .paper.arriving .star { animation-play-state: paused; }
 /* String lights around the letter */
