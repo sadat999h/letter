@@ -9,8 +9,12 @@
   App.envelope.seal.addEventListener("click", async () => {
     if (state !== "closed") return;
     state = "opening";
-    await App.envelope.open();
-    await App.letter.show();
+    try {
+      await App.envelope.open();
+      await App.letter.show();
+    } catch (error) {
+      console.error(error);
+    }
     state = "reading";
   });
 
