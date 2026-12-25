@@ -34,5 +34,6 @@
     state = "closed";
     App.envelope.seal.focus({ preventScroll: true });
   });
-  App.intro.play();
+  // Welcome gate first (if its file is there), then the New Year intro.
+  (App.welcome ? App.welcome.run() : Promise.resolve()).then(() => App.intro.play());
 })();
