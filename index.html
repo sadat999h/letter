@@ -18,9 +18,28 @@
   <link rel="stylesheet" href="css/envelope.css">
   <link rel="stylesheet" href="css/letter.css">
   <link rel="stylesheet" href="css/intro.css">
-  <noscript><style>.nyintro { display: none; }</style></noscript>
+  <link rel="stylesheet" href="css/welcome.css">
+  <noscript><style>.nyintro, .welcome { display: none; }</style></noscript>
 </head>
 <body>
+  <section class="welcome" id="welcome" aria-label="Welcome">
+    <form class="w-step w-name" id="wName" autocomplete="off">
+      <label for="wInput" id="wAsk"></label>
+      <input class="w-input" id="wInput" type="text" maxlength="24" autocapitalize="words" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="wMsg">
+      <p class="w-msg" id="wMsg" aria-live="polite"></p>
+      <button class="w-btn" type="submit">Continue</button>
+      <button class="w-btn quiet" type="button" id="wLater" hidden>Show me anyway</button>
+    </form>
+    <div class="w-step w-shake" id="wShake">
+      <svg class="w-phone" viewBox="0 0 74 128" aria-hidden="true"><rect x="3" y="3" width="68" height="122" rx="14" fill="#fffaf2" stroke="#dfa6bc" stroke-width="4"/><rect x="26" y="11" width="22" height="5" rx="2.5" fill="#dfa6bc"/><path d="M37 82c-12-8-18-15-18-23a10 10 0 0 1 18-6 10 10 0 0 1 18 6c0 8-6 15-18 23z" fill="#e58aae"/></svg>
+      <p id="wShakeText"></p>
+      <button class="w-btn quiet" type="button" id="wTap" hidden>or tap here</button>
+    </div>
+    <div class="w-step w-hello" id="wHello">
+      <svg class="w-svg" id="wSvg" viewBox="0 0 600 200" role="img" aria-label="Name"></svg>
+      <p class="w-sub" id="wSub"></p>
+    </div>
+  </section>
   <section class="nyintro" id="intro" aria-label="New year fireworks">
     <div class="intro-night" id="introNight"><div id="introStars"></div></div>
     <div class="sea" id="sea" aria-hidden="true"><canvas id="seaCanvas"></canvas></div>
@@ -146,6 +165,7 @@
   <script defer src="js/scrollreveal.js"></script>
   <script defer src="js/finale.js"></script>
   <script defer src="js/heatwave.js"></script>
+  <script defer src="js/welcome.js"></script>
   <script defer src="js/intro.js"></script>
   <script defer src="js/app.js"></script>
 </body>
