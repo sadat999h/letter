@@ -28,7 +28,8 @@
   const autoplay = () => { if (!chosen && audio.paused) audio.play().catch(() => {}); };
   document.addEventListener("intro:end", autoplay, { once: true });
   // Tapping the seal is a direct touch, so this one is allowed on every browser.
-  document.querySelector("#seal")?.addEventListener("click", autoplay);
+  // Start it after the envelope has opened, so decoding the song never competes with the animation.
+  document.querySelector("#seal")?.addEventListener("click", () => setTimeout(autoplay, 4300));
   button.addEventListener("click", () => {
     chosen = true;
     if (!audio.paused) return audio.pause();
