@@ -416,6 +416,7 @@
     root.classList.add("leaving");
     document.body.classList.remove("intro-on");
     landing.inert = false;
+    document.dispatchEvent(new Event("intro:end"));
     if (!App.reduced()) {
       landing.classList.add("arriving");
       landing.querySelector(".envelope").addEventListener("animationend", () => landing.classList.remove("arriving"), { once: true });
