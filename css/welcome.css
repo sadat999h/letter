@@ -1,0 +1,43 @@
+/* Welcome gate: write the name, shake the phone, watch it get written. */
+.welcome { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: hidden; padding: max(20px, env(safe-area-inset-top)) 22px max(20px, env(safe-area-inset-bottom));
+  background: radial-gradient(120% 90% at 50% 8%, #fff3e8 0%, #fce4ec 48%, #e9ddfb 100%); color: var(--mauve, #76536f); transition: opacity .9s ease; touch-action: manipulation; }
+.welcome.leaving { opacity: 0; pointer-events: none; }
+.welcome::before { content: ""; position: absolute; width: 90vmin; height: 90vmin; left: 50%; top: 50%; margin: -45vmin 0 0 -45vmin; border-radius: 50%;
+  background: radial-gradient(circle, #ffffffcc 0%, #ffffff00 65%); opacity: .8; animation: w-breathe 7s ease-in-out infinite; pointer-events: none; }
+@keyframes w-breathe { 50% { transform: scale(1.12); opacity: 1; } }
+
+.w-step { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.1rem; padding: 24px; text-align: center;
+  opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease, visibility 0s .7s; }
+.w-step.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+
+.w-name label { font: 500 clamp(1.25rem, 5.2vw, 1.7rem)/1.35 "Playfair Display", Georgia, serif; max-width: 16em; }
+.w-input { width: min(80vw, 320px); padding: .35em .2em; border: 0; border-bottom: 2px solid #dfa6bc; background: transparent; color: inherit; text-align: center; border-radius: 0;
+  font: 700 clamp(2rem, 9vw, 2.8rem)/1.2 var(--hand, "Dancing Script", cursive); outline: none; transition: border-color .3s; caret-color: #d9789d; }
+.w-input:focus { border-color: #d9789d; }
+.w-input.nope { animation: w-nope .45s; border-color: #d9789d; }
+@keyframes w-nope { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+.w-msg { min-height: 1.5em; margin: 0; font: 400 .92rem/1.5 "Poppins", system-ui, sans-serif; opacity: .85; }
+.w-btn { padding: .8em 2em; border: 0; border-radius: 999px; background: linear-gradient(135deg, #e58aae, #b78cf0); color: #fff; box-shadow: 0 10px 24px -10px #b2508aaa; cursor: pointer;
+  font: 500 1rem "Poppins", system-ui, sans-serif; transition: transform .2s; -webkit-tap-highlight-color: transparent; }
+.w-btn:active { transform: scale(.96); }
+.w-btn.quiet { background: transparent; color: inherit; box-shadow: none; text-decoration: underline; text-underline-offset: 4px; padding: .4em 1em; opacity: .8; }
+.w-btn[hidden] { display: none; }
+
+.w-phone { width: 74px; height: 128px; transform-origin: 50% 90%; animation: w-shake 1.6s ease-in-out infinite; }
+@keyframes w-shake { 0%, 55%, 100% { transform: rotate(0); } 62% { transform: rotate(-16deg) translateX(-6px); } 72% { transform: rotate(16deg) translateX(6px); } 82% { transform: rotate(-12deg) translateX(-4px); } 92% { transform: rotate(8deg); } }
+.w-shake p { margin: 0; font: 500 clamp(1.25rem, 5.2vw, 1.6rem) "Playfair Display", Georgia, serif; }
+
+.w-hello { gap: .4rem; }
+.w-svg { width: min(92vw, 640px); height: auto; overflow: visible; }
+.w-svg tspan { fill: url(#wg); fill-opacity: 0; stroke: url(#wg); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 900; stroke-dashoffset: 900;
+  animation-name: w-draw, w-fill; animation-duration: 1.05s, .9s; animation-timing-function: cubic-bezier(.55, 0, .3, 1), ease; animation-delay: var(--d), calc(var(--d) + .85s); animation-fill-mode: both; }
+.w-hello:not(.on) .w-svg tspan { animation: none; }
+@keyframes w-draw { to { stroke-dashoffset: 0; } }
+@keyframes w-fill { to { fill-opacity: 1; stroke-opacity: 0; } }
+.w-sub { margin: 0; font: 500 clamp(1.05rem, 4.4vw, 1.3rem) "Playfair Display", Georgia, serif; opacity: 0; transform: translateY(8px); transition: opacity 1s ease, transform 1s ease; }
+.w-sub.on { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome::before, .w-phone { animation: none; }
+  .w-svg tspan { animation: none; fill-opacity: 1; stroke-opacity: 0; }
+}
