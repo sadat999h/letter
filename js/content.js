@@ -28,7 +28,7 @@ window.LETTER = {
 
   secret: {
     button: "A tiny heart is hiding here",
-    message: "Out of every place in the world, I would still choose the one next to you.",
+    message: "yess if you ask ke am i fall for you ? i will say thousands time that i love you so much .i have no ego no rage no choices infront of you , always i node my head infront of i belive in turst , respect and love.tumi ki amr boyfriend hoba? and amader bonding ta aro deep hok.choice and deccison tmr upor ami just amr side tuku share korsie ",
   },
 
   gallery: {
@@ -38,8 +38,8 @@ window.LETTER = {
     // An empty src shows a drawn placeholder.
     photos: [
       { src: "", caption: "the day we met", alt: "" },
-      { src: "", caption: "that golden evening", alt: "" },
-      { src: "", caption: "my favorite smile", alt: "" },
+      { src: "", caption: "that golden walking evening", alt: "" },
+      { src: "", caption: "our favorite smile", alt: "" },
     ],
   },
 
@@ -54,7 +54,7 @@ window.LETTER = {
     readButton: "I've read your letter",
     scrollHint: "Scroll down",
     title: "And one last thing",
-    message: "However far the day takes you, there is always a light left on for you here.",
+    message: "Dina  boltae chaie amader bond aro deep hok , amra success hoi amara jate ae bhabe ake oper love kore jete pari for infinity",
     replay: "Open it again",
   },
 };
