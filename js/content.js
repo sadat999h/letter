@@ -16,12 +16,11 @@ window.LETTER = {
 
   letter: {
     greeting: "My sweetuuuu moniee ta ,",
-    headline: "You are my favorite place to come back to.",
+    headline: "Dina ajkae mon rakha kotha gulo shub bolbo .",
     // One entry per paragraph. Add or remove as many as you like.
     paragraphs: [
       "I wanted to put this somewhere you could open slowly, because some things are too soft to say in a hurry.",
-      "You make ordinary days feel like they were worth waiting for. A shared laugh, a quiet evening, the way you say my name: I keep all of it.",
-      "So here is a small piece of paper, holding a very large feeling.",
+      "You make ordinary days feel like they were worth waiting for. its been a long jae tmr shater amr porichoie amader bondhutto . first of Allah kae .",
     ],
     signOff: "Always yours,",
     signature: "Me",
